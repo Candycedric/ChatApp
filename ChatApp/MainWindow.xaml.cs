@@ -31,7 +31,35 @@ namespace CyberBot_POE
             LoadQuizQuestions();
         }
 
-        
+        private void LoadQuizQuestions()
+        {
+            var questionService = new Questions();
+            _quizQuestions = questionService.GetAllQuestions();
+        }
+
+        private void Game_Click(object sender, RoutedEventArgs e)
+        {
+            var gameWindow = new Window
+            {
+                Title = "Game",
+                Content = new Frame { Content = new GamePage() },
+                Width = 672,
+                Height = 392,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Owner = this
+            };
+
+            gameWindow.Show();
+        }
+
+        private void inputMessage_TextChanged(object sender, TextChangedEventArgs e)
+        {
+        }
+
+        private void Button2_Click(object sender, RoutedEventArgs e)
+        {
+            btnSend_Click(sender, e);
+        }
 
         private void btnSend_Click(object sender, EventArgs e)
         {
@@ -546,8 +574,7 @@ namespace CyberBot_POE
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            WindowGame gameWindow = new WindowGame();
-            gameWindow.Show();
+            Game_Click(sender, e);
         }
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
